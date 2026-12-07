@@ -82,7 +82,7 @@ main{max-width:1160px;margin:0 auto;padding-inline:16px;padding-block:28px 56px;
 /* Barras horizontais */
 .hb{display:grid;gap:8px}
 .hb-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
-.hb-row .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-row .l{overflow-wrap:break-word;white-space:normal}
 .hb-row .t{height:12px;background:var(--track);border-radius:3px;overflow:hidden}
 .hb-row .f{height:100%;background:var(--phase,var(--f1));border-radius:3px}
 .hb-row .v{min-width:44px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
@@ -254,6 +254,7 @@ function show(v){
 
 /* Componentes */
 const panel = (title, body, sub="", wide=false) => `<section class="panel${wide?" wide":""}"><h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}${body}</section>`;
+const capPerceptionLabel = (label, index) => index === 0 ? "Conhecimento médio prévio da Startup sobre conteúdos apresentados" : label;
 function hbars(items, {max, dec=0, suffix="", color}={}){
   const m = max ?? Math.max(...items.map(i => i[1]));
   return `<div class="hb">${items.map(([l,v,x]) => `<div class="hb-row"><span class="l" title="${esc(l)}">${esc(l)}</span><div class="t"><div class="f" style="width:${(v/m*100).toFixed(1)}%${color?`;background:${color}`:""}"></div></div><span class="v">${nf(v,dec)}${suffix}${x!=null?` <span class="x">${x}</span>`:""}</span></div>`).join("")}</div>`;
@@ -333,7 +334,7 @@ function fase(x, k){
   <div class="grid">
     ${panel("Trilha, presenças e percepção", trilha, "Remota e síncrona, com o SEBRAE-RJ. Percepção: média dos dez critérios, escala 0 a 10", true)}
     ${panel("Presenças por turma", turmas, "Unidade: participante presente em cada encontro")}
-    ${panel("Percepção por critério", hbars(x.cap.percepcao, {max:10, dec:2}), isF2 ? x.cap.respostas : "Formulário facultativo, escala 0 a 10")}
+    ${panel("Percepção por critério", hbars(x.cap.percepcao.map((c,i)=>[capPerceptionLabel(c[0],i),...c.slice(1)]), {max:10, dec:2}), isF2 ? x.cap.respostas : "Formulário facultativo, escala 0 a 10")}
   </div>
   <div class="section-title">Mentorias</div>
   <div class="pairs"><div class="pair"><b>${x.men.ais}</b><span>Agentes de Inovação</span></div><div class="pair"><b>${nf(x.men.registros)}</b><span>registros${isF2?` (${x.men.padrao} padrão + ${x.men.validacao} S14/S17)`:""}</span></div><div class="pair"><b>${x.men.startups}</b><span>${ent} acompanhados(as)</span></div><div class="pair"><b>${x.men.cobertura}</b><span>${isF2?"em 6 ou mais dos 10 períodos":"cobertura dos 246 projetos"}</span></div><div class="pair"><b>${x.men.mediaReg}</b><span>${isF2?"períodos com presença, em média":"registros por projeto"}</span></div></div>
@@ -420,7 +421,7 @@ function comparativo(){
     ${panel("Quadro-resumo", tabela, "", true)}
     ${panel("Pitch final: dimensões comuns", compare(pd, f1.pitch.dims.slice(0,5), f2.pitch.dims.slice(0,5), {max:10, dec:2, labA:"Pitch_01", labB:"Pitch_02"}), "Escala 1 a 10. A sexta dimensão mudou entre as fases (orçamento na F01, validação e metas na F02)")}
     ${panel("Mentorias: dimensões estruturadas", compare(D.menDims, f1.men.dims, f2.men.dims, {max:5, dec:2}), "Escala 1 a 5. Validação e Tração Inicial segue como a menor média nas duas fases")}
-    ${panel("Percepção das capacitações", compare(f1.cap.percepcao.map(c=>c[0]), f1.cap.percepcao.map(c=>c[1]), f2.cap.percepcao.map(c=>c[1]), {max:10, dec:2}), "Formulário facultativo, escala 0 a 10")}
+    ${panel("Percepção das capacitações", compare(f1.cap.percepcao.map((c,i)=>capPerceptionLabel(c[0],i)), f1.cap.percepcao.map(c=>c[1]), f2.cap.percepcao.map(c=>c[1]), {max:10, dec:2}), "Formulário facultativo, escala 0 a 10")}
     ${panel("Permanência por polo", hbars(ret, {max:100, dec:1, suffix:"%"}), "Startups na Fase 02 em relação aos projetos do polo na Fase 01")}
     ${panel("Faixas de desempenho no pitch final", compare(D.faixasRot, f1.pitch.faixas.map(v=>v/218*100), f2.pitch.faixas.map(v=>v/143*100), {max:50, dec:1, labA:"Pitch_01 (% de 218)", labB:"Pitch_02 (% de 143)"}), "Percentual das avaliadas em cada fase", true)}
   </div>`;
