@@ -2,6 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>
+/* Domínio institucional: abrir o portal público em vez do painel restrito.
+   O domínio original conserva a página do painel na raiz. */
+if (window.location.hostname.toLowerCase() === 'hubdeinovacao.secti.rj.gov.br') {
+  window.location.replace('/portal/' + window.location.search + window.location.hash);
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
