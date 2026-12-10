@@ -40,4 +40,4 @@ Executar a partir da raiz do repositório. A auditoria verifica a paridade da ba
 
 ## Pendências
 
-Acompanhar `../docs/PENDENCIAS.md`. Administração, aprovação de alterações, inscrições, credenciamento e certificados ainda precisam de servidor e banco de dados. Datas do evento aguardam confirmação. A tradução atual cobre apenas a navegação. O painel existente na raiz permanece preservado e restrito; `data/execucao.json` foi derivado dele sem os campos com nomes.
+Acompanhar `../docs/PENDENCIAS.md`. Administração, aprovação de alterações, inscrições, credenciamento e certificados ainda precisam de servidor e banco de dados. Datas do evento confirmadas no convite geral enviado pela coordenação: 15 e 16 de dezembro de 2026, das 10h às 18h, Rua do Catete, 243, Rio de Janeiro. Convite publicado em `assets/evento/hubrj-inova-2026-convite-15-16-dezembro.webp`; link de inscrição ainda não fornecido. A tradução atual cobre apenas a navegação. O painel existente na raiz permanece preservado e restrito; `data/execucao.json` foi derivado dele sem os campos com nomes.
