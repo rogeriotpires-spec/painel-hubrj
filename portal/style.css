@@ -190,3 +190,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #evento{contain-intrinsic-size:auto 1200px}
 #noticias{contain-intrinsic-size:auto 900px}
 @media print{#observatorio,#resultados,#editais,#evento,#noticias{content-visibility:visible}}
+
+
+/* HUB RJ | Território interativo, quatro abas originais preservadas. */
+.rx-territory-map{border:1px solid #4169a6;border-radius:18px;padding:18px;background:linear-gradient(145deg,#0d2b65,#092153);margin:12px 0 30px;color:#f6faff}
+.rx-map-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 12px;align-items:end;margin-bottom:16px}
+.rx-map-toolbar label{display:grid;gap:5px;font-size:.75rem;font-weight:700;color:#d8eafd;min-width:0}
+.rx-map-toolbar select{min-width:0;max-width:100%;height:43px;border:1px solid #7699c4;border-radius:9px;background:#fff;color:#17375a;padding:8px 10px;font-size:.8rem}
+.rx-map-toolbar select:focus-visible,.rx-map-reset:focus-visible,.rx-map-list button:focus-visible,.rx-rj-map [role=button]:focus-visible{outline:3px solid #ffbf64;outline-offset:2px}
+.rx-map-toolbar .rx-map-hidden{display:none}
+.rx-map-reset{height:43px;border:1px solid #7699c4;border-radius:9px;background:#dcefff;color:#063576;font-weight:800;padding:7px 11px}
+.rx-map-summary{background:#0b3874;padding:11px 15px;border-radius:10px;margin-bottom:12px;font-size:.85rem;line-height:1.6}
+.rx-map-summary strong{color:#7ce5fa;font-size:1.15rem;margin-right:4px}
+.rx-map-summary span{color:#cce0f5;margin-left:7px}
+.rx-map-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(190px,.85fr);gap:14px;align-items:start}
+.rx-map-graphic{min-width:0}
+.rx-rj-map{display:block;background:#eaf5ff;width:100%;height:auto;border-radius:13px;border:1px solid #4d85b5}
+.rx-rj-map [data-city]{cursor:pointer}
+.rx-rj-map .rx-rj-active:hover,.rx-rj-map .rx-rj-active:focus-visible{stroke:#ff9800;stroke-width:3}
+.rx-map-note{font-size:.74rem;color:#cbdef5;line-height:1.6;margin:8px 0 0}
+.rx-map-side{min-width:0}
+.rx-map-side h4{font-size:.91rem;margin:0 0 9px}
+.rx-map-list{display:grid;gap:5px;max-height:470px;overflow:auto;padding-right:3px;overscroll-behavior:contain}
+.rx-map-list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid #5372ac;background:#0e417f;color:#f4f9ff;border-radius:8px;padding:9px 10px;font-size:.78rem;cursor:pointer}
+.rx-map-list button:hover{background:#16589b}
+.rx-map-list strong{font-size:.82rem;color:#8adcf5}
+@media(max-width:880px){.rx-map-layout{grid-template-columns:1fr}.rx-map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}.rx-map-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.rx-territory-map{padding:10px}.rx-map-toolbar{gap:8px}.rx-map-toolbar label{font-size:.71rem}.rx-map-toolbar select{font-size:.72rem;padding:5px 7px}.rx-map-layout{gap:9px}.rx-map-summary{font-size:.78rem}.rx-map-summary strong{font-size:1rem}.rx-map-list button{font-size:.71rem;padding:8px}}
