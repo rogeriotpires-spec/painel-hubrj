@@ -5,7 +5,7 @@
  const SUPABASE_URL='https://swznuvnqoylkekibrtij.supabase.co';
  const SUPABASE_KEY='sb_publishable_HRl6D718LUBZKiLN-8Kw4Q_WxKaEPuc';
  // coluna no Supabase -> campo do projeto no portal
- const FIELDS={applicant:'applicant',area:'area',sector:'sector',summary:'summary',full_summary:'fullSummary',problem:'problem',solution:'solution',difference:'difference',market:'market',stage:'stage',mission:'mission',website:'website',image_url:'imageUrl'};
+ const FIELDS={area:'area',sector:'sector',summary:'summary',problem:'problem',solution:'solution',difference:'difference',market:'market',stage:'stage',mission:'mission',website:'website',image_url:'imageUrl'};
  const LOCKED=new Set(['id','title','city']);
  let promise=null,map=null;
  function load(timeoutMs=4000){
