@@ -108,6 +108,8 @@ function syncToObs(){
  if(!city||!area)return;
  city.value=state.city||"";area.value=state.area||"";
  if(typeof updateObservatory==="function")updateObservatory();
+ const projectCity=document.getElementById("cityFilter"),projectArea=document.getElementById("areaFilter");
+ if(projectCity&&projectArea){projectCity.value=state.city||"";projectArea.value=state.area||"";if(typeof filter==="function")filter();}
 }
 function syncFromObs(){
  if(!isMounted||state.phase!=="vitrine")return;
@@ -119,5 +121,17 @@ function syncFromObs(){
   render();
  }
 }
-window.HUBRJTerritory={mount:(projects)=>{context.projects=projects||[];render();},syncFromObs};
+function syncFromVitrine(){
+ if(!isMounted||state.phase!=="vitrine")return;
+ const city=document.getElementById("cityFilter"),area=document.getElementById("areaFilter");
+ if(!city||!area)return;
+ if(state.city!==city.value||state.area!==area.value){
+  state.city=city.value;state.area=area.value;
+  if(state.city&&state.pole&&poleFor(state.city)!==state.pole)state.pole="";
+  const obsCity=document.getElementById("obsCity"),obsArea=document.getElementById("obsArea");
+  if(obsCity&&obsArea){obsCity.value=state.city;obsArea.value=state.area;if(typeof updateObservatory==="function")updateObservatory();}
+  render();
+ }
+}
+window.HUBRJTerritory={mount:(projects)=>{context.projects=projects||[];render();},syncFromObs,syncFromVitrine};
 })();
