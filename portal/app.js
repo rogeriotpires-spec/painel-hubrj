@@ -110,8 +110,25 @@ function rxGeral(){
  const p=EX.programa,f=p.funil,m=f[0].v;
  const funil=`<div class="rx-funnel">${f.map((r,i)=>`<div><div class="rx-fn-top"><span>${escapeHtml(r.rot)}</span><b>${rxN(r.v)}</b></div><div class="bar-track"><div class="bar-fill" style="width:${(100*r.v/m).toFixed(1)}%"></div></div><small>${escapeHtml(r.nota)}${i>0?` · ${rxN(r.v/m*100,1)}% ${rxT('ofApplied')}`:''}</small></div>`).join('')}</div>`;
  const resumo=x=>`<ul class="rx-list"><li><strong>${escapeHtml(x.periodo)}</strong><span>${rxT('period')}</span></li><li><strong>${x.cap.temas} · ${x.cap.turmas} · ${x.cap.horasTurma}h</strong><span>${rxT('themes')} · ${rxT('classes')} · ${rxN(x.cap.presencas)} ${rxT('attendance')}</span></li><li><strong>${x.men.ais} ${rxT('agents')} · ${rxN(x.men.registros)} ${rxT('records')}</strong><span>${x.men.startups} ${escapeHtml(x.entidade)} ${rxT('followed')} · ${escapeHtml(x.men.periodo)}</span></li><li><strong>${escapeHtml(x.pitch.nome)}: ${rxN(x.pitch.media,2)}</strong><span>${x.pitch.avaliados} ${rxT('evaluated')} · ${x.pitch.internos}+${x.pitch.externos} ${rxT('evaluators')} · ${escapeHtml(x.pitch.periodo)}</span></li></ul>`;
- return `${rxPairs(p.consolidados.map(([v,l])=>[escapeHtml(v),escapeHtml(l)]))}<h3 class="rx-section-title">Mapa territorial do Rio de Janeiro</h3><div id="rxTerritoryMap" class="rx-territory-map"><p>Preparando mapa...</p></div><div class="rx-grid">${rxCard(rxT('funnel'),funil,rxT('funnelSub'),true)}${rxCard(`${escapeHtml(EX.f1.nome)} · ${escapeHtml(EX.f1.titulo)}`,resumo(EX.f1))}${rxCard(`${escapeHtml(EX.f2.nome)} · ${escapeHtml(EX.f2.titulo)}`,resumo(EX.f2))}</div><p class="rx-note">${escapeHtml(p.nota)}</p>${rxSource(p.fonte,p.versao)}`;
+ return `${rxPairs(p.consolidados.map(([v,l])=>[escapeHtml(v),escapeHtml(l)]))}<h3 class="rx-section-title">Mapa territorial do Rio de Janeiro</h3><div id="rxTerritoryMap" class="rx-territory-map"><p>Preparando mapa...</p></div><div class="rx-grid">${rxCard(rxT('funnel'),funil,rxT('funnelSub'),true)}${rxCard(`${escapeHtml(EX.f1.nome)} · ${escapeHtml(EX.f1.titulo)}`,resumo(EX.f1))}${rxCard(`${escapeHtml(EX.f2.nome)} · ${escapeHtml(EX.f2.titulo)}`,resumo(EX.f2))}</div><div class="rx-exec-overview"><p><strong>Capacitações:</strong> 2.650 presenças na Fase 01 e 1.023 na Fase 02, com bases distintas.</p><p><strong>Acompanhamento:</strong> 741 registros de mentoria na Fase 01 e 1.183 registros de acompanhamento na Fase 02, incluindo S14/S17.</p><p><strong>Território:</strong> 31 municípios na Fase 01 e 26 na Fase 02; confira a distribuição no mapa.</p></div><p class="rx-note">${escapeHtml(p.nota)}</p>${rxSource(p.fonte,p.versao)}`;
 }
+
+function rxPhaseMilestones(phase){
+ const items=phase==='f1'?[
+  ['04/08/2025','Abertura e acolhimento dos 246 projetos'],
+  ['12 a 15/08/2025','RIW 2025: 208 equipes apresentaram o Pitch_00'],
+  ['13/10 a 08/11/2025','Mentorias presenciais nos polos'],
+  ['10 a 14/11/2025','Pitch_01 e avaliação de encerramento']
+ ]:[
+  ['19/01/2026','Início da Fase 02 com 150 startups'],
+  ['Semanas 03 e 04','Orientações sobre fomento e prestação de contas'],
+  ['S14 e S17','Entregas preliminar e final de evidências de validação'],
+  ['18 a 22/05/2026','Pitch_02 no HUB RJ, Catete'],
+  ['05/06/2026','Encerramento operacional: 143 startups remanescentes']
+ ];
+ return '<div class="rx-milestones">'+items.map(([date,descr])=>'<div><time>'+escapeHtml(date)+'</time><span>'+escapeHtml(descr)+'</span></div>').join('')+'</div>';
+}
+
 function rxFase(k){
  const x=EX[k],isF2=k==='f2',P=EX.programa,tot=x.porPolo.reduce((a,b)=>a+b,0),ent=x.entidade;
  const polos=P.polos.map((p,i)=>[p,x.porPolo[i],`${rxN(x.porPolo[i]/tot*100,1)}%`]).sort((a,b)=>b[1]-a[1]);
@@ -124,10 +141,11 @@ function rxFase(k){
  const p=x.pitch;
  return `<p class="rx-kicker">${escapeHtml(x.nome)} · ${escapeHtml(x.titulo)} · ${escapeHtml(x.sub)} · ${rxT('period')} ${escapeHtml(x.periodo)}</p>
  ${rxPairs(x.kpis.map(([v,l])=>[escapeHtml(v),escapeHtml(l)]))}
+ <h3 class="rx-section-title">Marcos da execução</h3>${rxPhaseMilestones(k)}
  <h3 class="rx-section-title">${rxT('territory')}</h3><p class="rx-base">${rxT(isF2?'baseF2':'baseF1')}</p>
  <div class="rx-grid">${rxCard(`${ent[0].toUpperCase()+ent.slice(1)} ${rxT('byPolo')}`,rxBars(polos),`${rxT('metro')}: ${metro} ${ent} (${rxN(metro/tot*100,1)}%)`)}${rxCard(rxT('mainCities'),rxBars(x.municipios),`${x.municipiosTotal} ${rxT('municipalities')} · ${tot} ${ent}`)}</div>
  <h3 class="rx-section-title">${rxT('training')}</h3>${rxPairs([[x.cap.temas,rxT('themes')],[x.cap.turmas,rxT('classes')],[x.cap.encontros,rxT('meetings')],[x.cap.horasTotal+'h',`${rxT('hours')} (${x.cap.turmas} × ${x.cap.horasTurma}h)`],[rxN(x.cap.presencas),rxT('attendance')]])}
- <div class="rx-grid">${rxCard(rxT('track'),trilha,rxT('trackSub'),true)}${rxCard(rxT('byClass'),rxBars(x.cap.turmasLista.map(([t,n,pr])=>[t,pr,`(${n})`])),rxT('byClassSub'))}${rxCard(rxT('perCrit'),rxBars(x.cap.percepcao,{max:10,dec:2}),isF2&&x.cap.respostas?escapeHtml(x.cap.respostas):rxT('perCritSub'))}</div>
+ <div class="rx-grid">${rxCard(rxT('track'),trilha,rxT('trackSub'),true)}${rxCard('Presenças por tema',rxBars(x.cap.trilha.map(([c,t,h,pr])=>[t,pr])), 'Registros de presença individual por encontro; não equivalem a pessoas únicas.',true)}${rxCard(rxT('byClass'),rxBars(x.cap.turmasLista.map(([t,n,pr])=>[t,pr,`(${n})`])),rxT('byClassSub'))}${rxCard(rxT('perCrit'),rxBars(x.cap.percepcao,{max:10,dec:2}),isF2&&x.cap.respostas?escapeHtml(x.cap.respostas):rxT('perCritSub'))}</div>
  <h3 class="rx-section-title">${rxT('mentoring')}</h3>${rxPairs([[x.men.ais,rxT('agents')],[rxN(x.men.registros),rxT('records')+(isF2?` (${x.men.padrao} + ${x.men.validacao} S14/S17)`:'')],[x.men.startups,`${ent} ${rxT('followed')}`],[escapeHtml(x.men.cobertura),rxT(isF2?'cov2':'cov1')],[escapeHtml(x.men.mediaReg),rxT(isF2?'avg2':'avg1')]])}
  <div class="rx-grid">${rxCard(escapeHtml(x.men.serieTitulo),rxVbars(x.men.serieRot,x.men.serie),`${rxT('period')} ${escapeHtml(x.men.periodo)}`)}${rxCard(escapeHtml(x.men.distTitulo),rxVbars(x.men.distRot,x.men.dist),rxT('regularity'))}${rxCard(rxT('dims'),rxBars(P.menDims.map((d,i)=>[d,x.men.dims[i]]),{max:5,dec:2}),`${rxT('dimsSub')} ${rxN(x.men.dimsMedia,2)}`)}</div><p class="rx-note">${rxT('mentNote')}</p>
  <h3 class="rx-section-title">${rxT('complementary')}</h3><div class="rx-grid">${rxCard(escapeHtml(x.compTotal),`<ul class="rx-list">${x.comp.map(([t,c,d])=>`<li><strong>${escapeHtml(t)}</strong><span>${escapeHtml(c)} · ${escapeHtml(d)}</span></li>`).join('')}</ul>`,rxT('compSub'),true)}</div>
@@ -146,7 +164,7 @@ function rxComparativo(){
  ${rxCard(rxT('cmpPerc'),rxCompare(f1.cap.percepcao.map(x=>x[0]),f1.cap.percepcao.map(x=>x[1]),f2.cap.percepcao.map(x=>x[1]),{max:10,dec:2}),rxT('perCritSub'))}
  ${rxCard(rxT('retention'),rxBars(ret,{max:100,dec:1,suffix:'%'}),rxT('retentionSub'))}
  ${rxCard(rxT('cmpBands'),rxCompare(P.faixasRot,f1.pitch.faixas.map(v=>v/f1.pitch.avaliados*100),f2.pitch.faixas.map(v=>v/f2.pitch.avaliados*100),{max:50,dec:1,labA:f1.pitch.nome,labB:f2.pitch.nome}),rxT('cmpBandsSub'),true)}</div>
- ${rxSource(c.fonte,c.versao)}`;
+ <p class="rx-note">As Fases 01 e 02 abrangem populações distintas. Os 1.183 registros de acompanhamento da Fase 02 incluem 902 mentorias padrão e 281 registros S14/S17. Pitch_01 e Pitch_02 possuem uma sexta dimensão diferente; a diferença de médias não demonstra, isoladamente, evolução individual.</p> ${rxSource(c.fonte,c.versao)}`;
 }
 function renderExecucao(){
  const view=document.getElementById('rxView');if(!view)return;
