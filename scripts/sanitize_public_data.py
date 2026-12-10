@@ -44,10 +44,8 @@ if legacy.exists():
  except Exception as e:raise RuntimeError('Unable to validate legacy card archive') from e
  legacy.write_text(base64.b64encode(gzip.compress(json.dumps(clean(legacydata),ensure_ascii=False,separators=(',',':')).encode('utf8'),mtime=0)).decode('ascii')+'\n',encoding='utf8')
 # Rebuild index deterministically from the sanitized canonical base.
-import sys
-sys.path.insert(0,str(ROOT/'scripts'))
-import build_portal_assets
-writejson(DATA/'projects-index.json',build_portal_assets.project_index(safe))
+INDEX_FIELDS=('id','title','city','area','sector','phase','status','problem','solution','difference','market','stage','mission','officialResult')
+writejson(DATA/'projects-index.json',[{key:p.get(key) for key in INDEX_FIELDS} for p in safe])
 # Never leave a name in published noncompressed files.
 for path in [pfile, DATA/'projects-index.json']:
  raw=path.read_text(encoding='utf8')
