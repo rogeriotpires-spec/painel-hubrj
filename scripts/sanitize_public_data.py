@@ -8,9 +8,8 @@ pfile=DATA/'projects.json'
 original=json.loads(pfile.read_text(encoding='utf8'))
 assert len(original)==143
 names={p['applicant'].strip() for p in original if p.get('applicant')}
-if not names:
- print(json.dumps({'status':'already_sanitized','total':len(original)}));raise SystemExit(0)
-assert len(names)>=100, 'Unexpected source; manual review required'
+# Reprocess also when the canonical file is already sanitized; guard every derived artifact.
+# One reintroduced applicant name must be removed too, not only a full legacy dataset.
 def clean(obj):
  if isinstance(obj,list):return [clean(i) for i in obj]
  if isinstance(obj,dict):return {k:clean(v) for k,v in obj.items() if k.lower() not in ('applicant','fullsummary','full_summary','cpf','email_solicitante','telefone_solicitante')}
