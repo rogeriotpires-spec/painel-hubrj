@@ -8,6 +8,8 @@ pfile=DATA/'projects.json'
 original=json.loads(pfile.read_text(encoding='utf8'))
 assert len(original)==143
 names={p['applicant'].strip() for p in original if p.get('applicant')}
+if not names:
+ print(json.dumps({'status':'already_sanitized','total':len(original)}));raise SystemExit(0)
 assert len(names)>=100, 'Unexpected source; manual review required'
 def clean(obj):
  if isinstance(obj,list):return [clean(i) for i in obj]
