@@ -5,6 +5,11 @@ on:
     paths:
       - scripts/sanitize_public_data.py
       - .github/workflows/hubrj-privacy-clean.yml
+      - portal/data/projects.json
+      - portal/data/projects-index.json
+      - portal/vitrine.html
+      - portal/data/cards.txt
+      - docs/revisao-editorial*.json
   workflow_dispatch:
 permissions:
   contents: write
