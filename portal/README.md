@@ -41,3 +41,18 @@ Executar a partir da raiz do repositório. A auditoria verifica a paridade da ba
 ## Pendências
 
 Acompanhar `../docs/PENDENCIAS.md`. Administração, aprovação de alterações, inscrições, credenciamento e certificados ainda precisam de servidor e banco de dados. Datas do evento confirmadas no convite geral enviado pela coordenação: 15 e 16 de dezembro de 2026, das 10h às 18h, Rua do Catete, 243, Rio de Janeiro. Convite publicado em `assets/evento/hubrj-inova-2026-convite-15-16-dezembro.webp`; link de inscrição ainda não fornecido. A tradução atual cobre apenas a navegação. O painel existente na raiz permanece preservado e restrito; `data/execucao.json` foi derivado dele sem os campos com nomes.
+
+
+## Resultados do Programa: enriquecimento territorial e histórico (dezembro de 2026)
+
+A seção mantém **somente as quatro abas originais**: Visão geral, Fase 01, Fase 02 e Comparativo F01 × F02. Não apresenta ranking individual.
+
+- **Mapa interativo na Visão geral**: malha vetorial dos 92 municípios fluminenses (`portal/data/rj-municipios.geojson`), oriunda de compilações de dados geográficos do IBGE sob CC0, com filtros por fase, região, polo, município e área (área disponível apenas na Vitrine).
+- **Fase 01**: 246 projetos em 31 municípios; dados históricos municipais do relatório de execução F01 v0.9, sem dados individuais.
+- **Fase 02**: 150 startups em 26 municípios; dados históricos municipais do relatório de execução F02 v0.6, sem dados individuais.
+- **Vitrine atual**: 143 projetos em 25 municípios; extraída de `data/projects-index.json`, permite filtrar por área de conhecimento. Município e área são sincronizados com os filtros da Vitrine e do Observatório.
+- **Fonte cartográfica**: https://github.com/henriquemalvar/br-geojson (malha baseada no IBGE, dados CC0). A malha serve de referência geográfica; as quantidades derivam dos relatórios e do catálogo do programa.
+- **Conteúdo adicional**: marcos operacionais das Fases 01 e 02, presenças individuais por tema, síntese comparativa e cautelas metodológicas, sem alterar o painel restrito ou a base original das startups.
+
+Os relatórios F01 v0.9 e F02 v0.6 são documentos de trabalho; sua divulgação integral depende de revisão e autorização. Presenças de capacitação não representam pessoas únicas. Os 1.183 registros da Fase 02 incluem 902 formulários padrão e 281 registros vinculados às avaliações S14/S17. As médias do Pitch_01 e Pitch_02 não são uma série individual comparável sem ajustes metodológicos.
+
