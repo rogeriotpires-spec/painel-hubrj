@@ -156,6 +156,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .rx-footer p{color:#a9c0e2;font-size:.85rem;max-width:960px}
 @media(max-width:790px){.rx-grid{grid-template-columns:minmax(0,1fr)}.rx-bands{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-bars .bar-row,.rx-cmp-row{grid-template-columns:minmax(0,110px) 1fr auto}.rx-cmp-row{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Programação oficial do HUB RJ Inova 2026: agenda textual acessível e responsiva. */
+.inova-schedule{padding-top:32px;padding-bottom:55px;color:#fff}
+.inova-schedule-heading{margin-bottom:20px}
+.inova-schedule-heading h3{color:#fff;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.15;margin:8px 0}
+.inova-schedule-heading p{color:#c7daf6;max-width:70ch}
+.inova-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.inova-day{min-width:0;border:1px solid #5475ad;border-radius:16px;background:#fff;color:#19385b;overflow:hidden;box-shadow:0 12px 25px #03133122}
+.inova-day h4{margin:0;padding:17px 20px;color:#fff;background:linear-gradient(110deg,#0c3c89,#135eb0);font-size:clamp(1rem,1.35vw,1.3rem);font-weight:800}
+.inova-slot{display:grid;grid-template-columns:100px 105px minmax(0,1fr);gap:9px;align-items:center;border-bottom:1px solid #d9e4f1;padding:11px 12px;font-size:.86rem;line-height:1.45}
+.inova-slot:last-child{border-bottom:0}
+.inova-slot:nth-child(odd){background:#eef5fd}
+.inova-slot>time{font-weight:800;color:#0c3978;white-space:nowrap}
+.inova-slot .inova-place{color:#28588d;font-weight:650;font-size:.79rem}
+.inova-slot strong{display:block;font-size:.86rem;color:#103d76}
+.inova-slot small{display:block;font-size:.79rem;margin-top:3px;color:#375775;line-height:1.4}
+.inova-schedule-footnote{font-size:.83rem;font-style:italic;color:#d1e1f7;margin:15px 0 0}
+@media(max-width:980px){.inova-days{grid-template-columns:1fr}}
+@media(max-width:550px){
+  .inova-schedule{padding-top:24px;padding-bottom:34px}
+  .inova-slot{grid-template-columns:90px minmax(0,1fr);gap:3px 10px;padding:12px;font-size:.84rem}
+  .inova-slot .inova-place{grid-column:2;grid-row:1}
+  .inova-slot>span:last-child{grid-column:1 / -1;padding-top:4px}
+  .inova-day h4{padding:14px}
+}
+
 /* Desempenho: seções abaixo da dobra só são calculadas perto da área visível */
 #observatorio,#resultados,#editais,#evento,#noticias{content-visibility:auto}
 #observatorio{contain-intrinsic-size:auto 1300px}
