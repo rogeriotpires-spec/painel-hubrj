@@ -1,0 +1,47 @@
+name: Higienizar dados pessoais do portal HUB RJ
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/sanitize_public_data.py
+      - .github/workflows/hubrj-privacy-clean.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  privacidade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Higienizar dados pessoais
+        run: python scripts/sanitize_public_data.py
+      - name: Conferir conteúdo e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,base64,gzip,re
+          from pathlib import Path
+          p=json.loads(Path('portal/data/projects.json').read_text())
+          assert len(p)==143 and all('applicant' not in x and 'fullSummary' not in x for x in p)
+          h=Path('portal/vitrine.html').read_text()
+          data=json.loads(gzip.decompress(base64.b64decode(re.search(r'<script[^>]*id="encoded-data"[^>]*>(.*?)</script>',h,re.S).group(1))))
+          assert len(data)==143 and all('applicant' not in x and 'fullSummary' not in x for x in data)
+          print('Privacidade conferida: 143 projetos e vitrine sem campos pessoais.')
+          PY
+          git add portal/data/projects.json portal/data/projects-index.json portal/data/cards.txt portal/vitrine.html docs/revisao-editorial*.json
+          if git diff --cached --quiet; then echo "Sem mudanças"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove dados pessoais e resumos originais das versões públicas"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
