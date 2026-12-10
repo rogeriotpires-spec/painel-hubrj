@@ -217,3 +217,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .rx-map-list strong{font-size:.82rem;color:#8adcf5}
 @media(max-width:880px){.rx-map-layout{grid-template-columns:1fr}.rx-map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}.rx-map-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){.rx-territory-map{padding:10px}.rx-map-toolbar{gap:8px}.rx-map-toolbar label{font-size:.71rem}.rx-map-toolbar select{font-size:.72rem;padding:5px 7px}.rx-map-layout{gap:9px}.rx-map-summary{font-size:.78rem}.rx-map-summary strong{font-size:1rem}.rx-map-list button{font-size:.71rem;padding:8px}}
+
+
+/* Marcos documentados e síntese metodológica de cada fase. */
+.rx-milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:13px 0 24px}
+.rx-milestones>div{background:#0d3671;border:1px solid #41679d;color:#f4f9ff;border-radius:12px;padding:14px;display:grid;align-content:start;gap:8px}
+.rx-milestones time{font-size:.79rem;font-weight:800;color:#78dbff}
+.rx-milestones span{font-size:.83rem;line-height:1.52}
+.rx-exec-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.rx-exec-overview p{margin:0;color:#e2edfc;background:#0d3671;border:1px solid #41679d;padding:14px;border-radius:12px;font-size:.82rem;line-height:1.6}
+.rx-exec-overview strong{color:#9ee8ff}
+@media(max-width:900px){.rx-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-exec-overview{grid-template-columns:1fr}}
+@media(max-width:520px){.rx-milestones{grid-template-columns:1fr}.rx-milestones>div{gap:3px;padding:11px}}
