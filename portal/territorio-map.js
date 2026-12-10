@@ -22,7 +22,7 @@ const totals={f1:246,f2:150,vitrine:143};
 const normal=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").toLowerCase().trim();
 const escape=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const cityPole={};Object.entries(poles).forEach(([p,cities])=>cities.forEach(city=>cityPole[normal(city)]=p));
-let geo=null, geoPromise=null, context={projects:[]}, state={phase:"f2",mode:"municipio",pole:"",city:"",area:""}, isMounted=false;
+let geo=null, geoPromise=null, context={projects:[]}, state={phase:"f2",mode:"municipio",region:"",pole:"",city:"",area:""}, isMounted=false;
 const getGeo=()=>geo?Promise.resolve(geo):(geoPromise||(geoPromise=fetch("data/rj-municipios.geojson").then(r=>{if(!r.ok)throw Error("Malha indisponível");return r.json();}).then(v=>(geo=v)).catch(err=>{geoPromise=null;throw err;})));
 function counts(){
  if(state.phase!=="vitrine")return {...phaseCities[state.phase]};
@@ -33,7 +33,7 @@ function counts(){
 const poleFor=c=>cityPole[normal(c)]||"";
 function filteredRows(){
  const ct=counts();
- return Object.entries(ct).filter(([city,n])=>n>0&&(!state.pole||poleFor(city)===state.pole)&&(!state.city||normal(city)===normal(state.city))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"pt-BR"));
+ return Object.entries(ct).filter(([city,n])=>n>0&&(!state.region||regions[poleFor(city)]===state.region)&&(!state.pole||poleFor(city)===state.pole)&&(!state.city||normal(city)===normal(state.city))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"pt-BR"));
 }
 const points=(geom)=>{let out=[];const visit=a=>{if(typeof a[0]==="number")out.push(a);else a.forEach(visit)};visit(geom.coordinates);return out};
 const bbox={minX:-44.99,maxX:-40.85,minY:-23.48,maxY:-20.66},W=920,H=570, pad=19;
@@ -55,8 +55,9 @@ function render(){
  const base=counts(),all=Object.entries(base).filter(x=>x[1]>0);
  const poleRows=Object.keys(poles).map(p=>[p,rows.filter(([c])=>poleFor(c)===p).reduce((n,x)=>n+x[1],0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
  const areas=Array.from(new Set((context.projects||[]).map(p=>p.area).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt-BR"));
- const poleOptions=Object.keys(poles).map(p=>'<option value="'+escape(p)+'"'+(state.pole===p?' selected':'')+'>'+escape(p)+'</option>').join("");
- const cityOptions=all.filter(([c])=>!state.pole||poleFor(c)===state.pole).sort((a,b)=>a[0].localeCompare(b[0],"pt-BR")).map(([c])=>'<option value="'+escape(c)+'"'+(normal(state.city)===normal(c)?' selected':'')+'>'+escape(c)+'</option>').join("");
+ const regionOptions=[...new Set(Object.values(regions))].sort((a,b)=>a.localeCompare(b,"pt-BR")).map(r=>'<option value="'+escape(r)+'"'+(state.region===r?' selected':'')+'>'+escape(r)+'</option>').join("");
+ const poleOptions=Object.keys(poles).filter(p=>!state.region||regions[p]===state.region).map(p=>'<option value="'+escape(p)+'"'+(state.pole===p?' selected':'')+'>'+escape(p)+'</option>').join("");
+ const cityOptions=all.filter(([c])=>(!state.region||regions[poleFor(c)]===state.region)&&(!state.pole||poleFor(c)===state.pole)).sort((a,b)=>a[0].localeCompare(b[0],"pt-BR")).map(([c])=>'<option value="'+escape(c)+'"'+(normal(state.city)===normal(c)?' selected':'')+'>'+escape(c)+'</option>').join("");
  const areaOptions=areas.map(a=>'<option value="'+escape(a)+'"'+(state.area===a?' selected':'')+'>'+escape(a)+'</option>').join("");
  const absBase=totals[state.phase],max=Math.max(1,...Object.values(countMap));
  let svg='<svg class="rx-rj-map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Mapa geográfico interativo dos municípios do estado do Rio de Janeiro">';
@@ -79,6 +80,7 @@ function render(){
  root.innerHTML='<div class="rx-map-toolbar">'+
  '<label>Base<select id="rxMapPhase"><option value="f1"'+(state.phase==="f1"?' selected':'')+'>Fase 01 · 246 projetos</option><option value="f2"'+(state.phase==="f2"?' selected':'')+'>Fase 02 · 150 startups</option><option value="vitrine"'+(state.phase==="vitrine"?' selected':'')+'>Vitrine · 143 projetos</option></select></label>'+
  '<label>Visualização<select id="rxMapMode"><option value="municipio">Por município</option><option value="polo"'+(state.mode==="polo"?' selected':'')+'>Por polo de referência</option></select></label>'+
+ '<label>Região<select id="rxMapRegion"><option value="">Todas as regiões</option>'+regionOptions+'</select></label>'+
  '<label>Polo<select id="rxMapPole"><option value="">Todos os polos</option>'+poleOptions+'</select></label>'+
  '<label>Município<select id="rxMapCity"><option value="">Todos os municípios</option>'+cityOptions+'</select></label>'+
  '<label class="'+(state.phase==="vitrine"?'':'rx-map-hidden')+'">Área de conhecimento<select id="rxMapArea" '+(state.phase==="vitrine"?'':'disabled')+'><option value="">Todas as áreas</option>'+areaOptions+'</select></label>'+
@@ -87,15 +89,16 @@ function render(){
  '<div class="rx-map-layout"><div class="rx-map-graphic">'+svg+'<p class="rx-map-note">Fonte cartográfica: malha municipal IBGE. Círculos proporcionais à quantidade de projetos. Clique em um município para filtrar.</p></div><div class="rx-map-side"><h4>'+(state.mode==="polo"?'Polos de referência':'Municípios')+'</h4><div class="rx-map-list">'+table.map(([name,n])=>'<button type="button" data-map-name="'+escape(name)+'"><span>'+escape(name)+'</span><strong>'+n+'</strong></button>').join('')+(table.length?'':'<p>Nenhum projeto neste recorte.</p>')+'</div><p class="rx-map-note">'+(state.phase==="vitrine"?'Recorte atualizado a partir das 143 fichas públicas; área e município sincronizados com o Observatório.':'Contagens históricas do relatório de execução, independentes da vitrine atual.')+'</p></div></div>';
  const onchange=e=>{
    const id=e.target.id, val=e.target.value;
-   if(id==="rxMapPhase"){state.phase=val;state.pole="";state.city="";state.area="";}
+   if(id==="rxMapPhase"){state.phase=val;state.region="";state.pole="";state.city="";state.area="";}
    if(id==="rxMapMode")state.mode=val;
+   if(id==="rxMapRegion"){state.region=val;state.pole="";state.city="";}
    if(id==="rxMapPole"){state.pole=val;state.city="";}
    if(id==="rxMapCity")state.city=val;
    if(id==="rxMapArea")state.area=val;
    syncToObs();render();
  };
- ["rxMapPhase","rxMapMode","rxMapPole","rxMapCity","rxMapArea"].forEach(id=>root.querySelector("#"+id)?.addEventListener("change",onchange));
- root.querySelector("#rxMapReset")?.addEventListener("click",()=>{state.pole="";state.city="";state.area="";syncToObs();render();});
+ ["rxMapPhase","rxMapMode","rxMapRegion","rxMapPole","rxMapCity","rxMapArea"].forEach(id=>root.querySelector("#"+id)?.addEventListener("change",onchange));
+ root.querySelector("#rxMapReset")?.addEventListener("click",()=>{state.region="";state.pole="";state.city="";state.area="";syncToObs();render();});
  root.querySelectorAll("[data-city]").forEach(el=>{const hit=()=>{if(!countMap[normal(el.dataset.city)])return;state.city=normal(state.city)===normal(el.dataset.city)?"":el.dataset.city;syncToObs();render();};el.addEventListener("click",hit);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit();}})});
  root.querySelectorAll("[data-map-name]").forEach(el=>el.addEventListener("click",()=>{if(state.mode==="polo"){state.pole=el.dataset.mapName;state.city="";}else{state.city=el.dataset.mapName;}syncToObs();render();}));
 }
