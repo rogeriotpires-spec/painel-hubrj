@@ -88,7 +88,7 @@ async function setupAdmin(){if(!session)return;try{let p=await jsonApi('/api/upd
 document.addEventListener('DOMContentLoaded',()=>{prepareInterfaceTranslations();loadProjects();['obsCity','obsArea'].forEach(id=>$('#'+id).onchange=updateObservatory);$('#obsReset').onclick=()=>{$('#obsCity').value='';$('#obsArea').value='';updateObservatory()};$$('#heroDots button').forEach(b=>b.onclick=()=>setSlide(+b.dataset.slide));$('#viewGrid').onclick=()=>{mode='grid';$('#viewGrid').classList.add('selected');$('#viewList').classList.remove('selected');render()};$('#viewList').onclick=()=>{mode='catalog';$('#viewList').classList.add('selected');$('#viewGrid').classList.remove('selected');render()};['projectSearch','cityFilter','areaFilter','sortFilter'].forEach(id=>$('#'+id).addEventListener(id==='projectSearch'?'input':'change',filter));$('#projectGrid').onclick=e=>{let b=e.target.closest('[data-open]');if(b)viewProject(b.dataset.open)};$('#pagination').onclick=e=>{let b=e.target.closest('[data-page]');if(b){page=+b.dataset.page;render();$('#vitrine').scrollIntoView({behavior:'smooth'})}};$('#closeModal').onclick=()=>$('#projectModal').close();$('#menuToggle').onclick=()=>{const open=$('#mainNav').classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open));$('#menuToggle').setAttribute('aria-label',currentLang==='en'?(open?'Close menu':'Open menu'):(open?'Fechar menu':'Abrir menu'))};$$('#mainNav a').forEach(a=>a.onclick=()=>{$('#mainNav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');$('#menuToggle').setAttribute('aria-label',currentLang==='en'?'Open menu':'Abrir menu')});$('#globalSearchBtn').onclick=()=>$('#globalSearchDialog').showModal();$('#closeSearch').onclick=()=>$('#globalSearchDialog').close();$('#globalSearchInput').oninput=e=>globalSearch(e.target.value);$('#globalResults').onclick=e=>{let b=e.target.closest('[data-global]');if(b){$('#globalSearchDialog').close();viewProject(b.dataset.global)}};$('#contrastToggle').onclick=()=>document.body.classList.toggle('high-contrast');$('#fontToggle').onclick=()=>{let px=parseInt(getComputedStyle(document.documentElement).fontSize,10);document.documentElement.style.setProperty('--base',(px>=20?16:px+2)+'px')};$('#langToggle').onclick=()=>{currentLang=currentLang==='pt'?'en':'pt';document.documentElement.lang=currentLang==='pt'?'pt-BR':'en';$('#langToggle').textContent=currentLang==='pt'?'EN':'PT';$$('[data-i18n]').forEach(el=>el.textContent=dict[currentLang][el.dataset.i18n]);applyInterfaceLanguage()};if($('#loginForm'))$('#loginForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));try{session=await jsonApi('/api/login','POST',d);setupAdmin()}catch(e){$('#adminMessage').textContent=e.message}};if($('#registerForm'))$('#registerForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.consent=!!d.consent;try{let result=await jsonApi('/api/registrations','POST',d);$('#registerMessage').textContent='Inscrição registrada. Guarde seu QR Code.';$('#ticketResult').innerHTML=`<img src="${result.qr_data_url}" alt="QR Code de credenciamento" style="width:180px"><p><strong>Protocolo:</strong> ${escapeHtml(result.reference)}</p>`}catch(err){$('#registerMessage').textContent='Para registrar inscrições, execute o servidor do projeto. '+err.message}};if($('#contactForm'))$('#contactForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));try{await jsonApi('/api/contact','POST',d);$('#contactMessage').textContent='Mensagem registrada para encaminhamento institucional.';e.target.reset()}catch(err){$('#contactMessage').textContent='O recebimento ficará ativo após configurar o servidor e o e-mail institucional.'}};});
 
 /* Resultados do Programa: dados agregados e anonimizados de data/execucao.json (sem nomes de startups, proponentes ou Agentes de Inovação). */
-let EX=null,rxTab='geral',rxFilter={q:'',polo:''};
+let EX=null,rxTab='geral';
 const RX_BAND_COLORS={'Destaque':'#3ccf91','Promissor':'#48c4f2','Intermediário':'#ffb457','Atenção':'#ff7a7a'};
 const rxT=k=>(typeof execucaoText!=='undefined'&&execucaoText[currentLang]&&execucaoText[currentLang][k])||k;
 const rxN=(v,d=0)=>Number(v).toLocaleString(currentLang==='en'?'en-US':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -147,32 +147,17 @@ function rxComparativo(){
  ${rxCard(rxT('cmpBands'),rxCompare(P.faixasRot,f1.pitch.faixas.map(v=>v/f1.pitch.avaliados*100),f2.pitch.faixas.map(v=>v/f2.pitch.avaliados*100),{max:50,dec:1,labA:f1.pitch.nome,labB:f2.pitch.nome}),rxT('cmpBandsSub'),true)}</div>
  ${rxSource(c.fonte,c.versao)}`;
 }
-function rxTitleFor(protocol){const p=projects.find(x=>x.id===String(protocol));return p&&p.title?p.title:'—';}
-function rxRankRows(){
- const r=EX.rankingPitch02.registros,q=normalize(rxFilter.q);
- const out=r.filter(([n,c,po])=>(!rxFilter.polo||po===rxFilter.polo)&&(!q||normalize(c).includes(q)));
- return {out,html:out.length?out.map(([n,c,po])=>`<tr><td class="r">${n}º</td><td class="rx-code">${escapeHtml(c)}</td><td>${escapeHtml(po)}</td><td class="rx-title">${escapeHtml(rxTitleFor(c))}</td></tr>`).join(''):`<tr><td colspan="4">${rxT('none')}</td></tr>`};
-}
-function rxRanking(){
- const R=EX.rankingPitch02;
- const polos=[...new Set(R.registros.map(x=>x[2]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
- const {out,html}=rxRankRows();
- return `<div class="rx-grid">${rxCard(rxT('rank'),`<div class="rx-rank-tools"><input id="rxRankQ" type="search" inputmode="numeric" placeholder="${rxT('searchProtocol')}" aria-label="${rxT('searchProtocol')}" value="${escapeHtml(rxFilter.q)}"><select id="rxRankPolo" aria-label="${rxT('polo')}"><option value="">${rxT('allPolos')}</option>${polos.map(p=>`<option value="${escapeHtml(p)}"${rxFilter.polo===p?' selected':''}>${escapeHtml(p)}</option>`).join('')}</select></div><div class="rx-table rx-rank"><table><thead><tr><th class="r">${rxT('position')}</th><th>${rxT('protocol')}</th><th>${rxT('polo')}</th><th>${rxT('projectTitle')}</th></tr></thead><tbody id="rxRankBody">${html}</tbody></table></div><p class="rx-note" id="rxRankCount">${out.length} ${rxT('of')} ${R.registros.length} ${rxT('shown')}.</p><p class="rx-note">${rxT('rankNote')}</p>`,rxT('rankSub'),true)}</div>${rxSource(R.fonte,R.versao)}`;
-}
-function rxUpdateRank(){const {out,html}=rxRankRows();$('#rxRankBody').innerHTML=html;$('#rxRankCount').textContent=`${out.length} ${rxT('of')} ${EX.rankingPitch02.registros.length} ${rxT('shown')}.`;}
 function renderExecucao(){
  const view=document.getElementById('rxView');if(!view)return;
  if(!EX){view.innerHTML=`<p>${rxT('loading')}</p>`;return;}
  $$('#rxTabs [data-rx]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.rx===rxTab)));
  const note=rxT('labelsNote');
- view.innerHTML=(note&&note!=='labelsNote'?`<p class="rx-note">${note}</p>`:'')+(rxTab==='f1'||rxTab==='f2'?rxFase(rxTab):rxTab==='cmp'?rxComparativo():rxTab==='rank'?rxRanking():rxGeral());
+ view.innerHTML=(note&&note!=='labelsNote'?`<p class="rx-note">${note}</p>`:'')+(rxTab==='f1'||rxTab==='f2'?rxFase(rxTab):rxTab==='cmp'?rxComparativo():rxGeral());
 }
 async function loadExecucao(){
  const view=document.getElementById('rxView');if(!view)return;
  const tabs=document.getElementById('rxTabs');
  if(tabs)tabs.addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;rxTab=b.dataset.rx;renderExecucao();});
- view.addEventListener('input',e=>{if(e.target.id==='rxRankQ'){rxFilter.q=e.target.value;rxUpdateRank();}});
- view.addEventListener('change',e=>{if(e.target.id==='rxRankPolo'){rxFilter.polo=e.target.value;rxUpdateRank();}});
  try{const r=await fetch('data/execucao.json',{cache:'no-cache'});if(!r.ok)throw Error('execucao.json');EX=await r.json();renderExecucao();}
  catch(err){view.innerHTML=`<p>${rxT('error')}</p>`;console.error(err);}
 }
