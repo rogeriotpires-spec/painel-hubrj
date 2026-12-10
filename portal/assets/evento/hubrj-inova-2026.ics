@@ -3,14 +3,23 @@ VERSION:2.0
 PRODID:-//HUB RJ//Portal de Inovacao//PT-BR
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:hubrj-inova-2026@rogeriotpires-spec.github.io
-DTSTAMP:20261114T150000Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261205
-SUMMARY:HUB RJ Inova 2026
+UID:hubrj-inova-2026-dia15@rogeriotpires-spec.github.io
+DTSTAMP:20261210T140000Z
+DTSTART:20261215T130000Z
+DTEND:20261215T210000Z
+SUMMARY:HUB RJ Inova 2026 - Dia 1
 LOCATION:Rua do Catete\, 243 - Rio de Janeiro/RJ
-DESCRIPTION:Reserve os dias 3 e 4 de dezembro. Horarios e programacao
-  serao divulgados pela organizacao. Este lembrete nao constitui inscricao.
+DESCRIPTION:Evento HUB RJ Inova 2026. Primeiro dia\, das 10h as 18h (horario de Brasilia). Participacao gratuita com vagas limitadas.
+URL:https://rogeriotpires-spec.github.io/painel-hubrj/portal/#evento
+END:VEVENT
+BEGIN:VEVENT
+UID:hubrj-inova-2026-dia16@rogeriotpires-spec.github.io
+DTSTAMP:20261210T140000Z
+DTSTART:20261216T130000Z
+DTEND:20261216T210000Z
+SUMMARY:HUB RJ Inova 2026 - Dia 2
+LOCATION:Rua do Catete\, 243 - Rio de Janeiro/RJ
+DESCRIPTION:Evento HUB RJ Inova 2026. Segundo dia\, das 10h as 18h (horario de Brasilia). Participacao gratuita com vagas limitadas.
 URL:https://rogeriotpires-spec.github.io/painel-hubrj/portal/#evento
 END:VEVENT
 END:VCALENDAR
