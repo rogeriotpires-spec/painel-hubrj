@@ -118,6 +118,8 @@ function syncFromObs(){
  if(state.city!==city.value||state.area!==area.value){
   state.city=city.value;state.area=area.value;
   if(state.city&&state.pole&&poleFor(state.city)!==state.pole)state.pole="";
+  const vfCity=document.getElementById("cityFilter"),vfArea=document.getElementById("areaFilter");
+  if(vfCity&&vfArea){vfCity.value=state.city;vfArea.value=state.area;if(typeof filter==="function")filter();}
   render();
  }
 }
