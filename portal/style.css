@@ -229,3 +229,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .rx-exec-overview strong{color:#9ee8ff}
 @media(max-width:900px){.rx-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-exec-overview{grid-template-columns:1fr}}
 @media(max-width:520px){.rx-milestones{grid-template-columns:1fr}.rx-milestones>div{gap:3px;padding:11px}}
+
+/* Rótulos longos nas percepções das capacitações devem ser legíveis. */
+.rx-section .rx-bars .bar-label,.rx-section .rx-cmp-row .bar-label{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
