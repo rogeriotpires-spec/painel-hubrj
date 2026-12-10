@@ -99,7 +99,7 @@ function render(){
  };
  ["rxMapPhase","rxMapMode","rxMapRegion","rxMapPole","rxMapCity","rxMapArea"].forEach(id=>root.querySelector("#"+id)?.addEventListener("change",onchange));
  root.querySelector("#rxMapReset")?.addEventListener("click",()=>{state.region="";state.pole="";state.city="";state.area="";syncToObs();render();});
- root.querySelectorAll("[data-city]").forEach(el=>{const hit=()=>{if(!countMap[normal(el.dataset.city)])return;state.city=normal(state.city)===normal(el.dataset.city)?"":el.dataset.city;syncToObs();render();};el.addEventListener("click",hit);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit();}})});
+ root.querySelectorAll("[data-city]").forEach(el=>{const hit=()=>{if(!countMap[normal(el.dataset.city)])return;if(state.mode==="polo"&&el.classList.contains("rx-rj-bubble")){state.pole=state.pole===el.dataset.city?"":el.dataset.city;state.city="";}else{state.city=normal(state.city)===normal(el.dataset.city)?"":el.dataset.city;}syncToObs();render();};el.addEventListener("click",hit);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit();}})});
  root.querySelectorAll("[data-map-name]").forEach(el=>el.addEventListener("click",()=>{if(state.mode==="polo"){state.pole=el.dataset.mapName;state.city="";}else{state.city=el.dataset.mapName;}syncToObs();render();}));
 }
 function syncToObs(){
