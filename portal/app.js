@@ -61,6 +61,7 @@ let obsVisible=false,obsPending=false;
 function updateObservatory(){
  if(!obsVisible){obsPending=true;return;}
  obsPending=false;
+ if(window.HUBRJTerritory)window.HUBRJTerritory.syncFromObs();
  const records=observatoryRecords();
  $('#obsCount').textContent=currentLang==='en'?`${records.length} of ${projects.length} projects · ${countBy('city',records).length} municipalities · ${countBy('area',records).length} fields`:`${records.length} de ${projects.length} projetos · ${countBy('city',records).length} municípios · ${countBy('area',records).length} áreas`;
  for(const [field,target] of [['city','#cityBars'],['area','#areaBars']]){
@@ -109,7 +110,7 @@ function rxGeral(){
  const p=EX.programa,f=p.funil,m=f[0].v;
  const funil=`<div class="rx-funnel">${f.map((r,i)=>`<div><div class="rx-fn-top"><span>${escapeHtml(r.rot)}</span><b>${rxN(r.v)}</b></div><div class="bar-track"><div class="bar-fill" style="width:${(100*r.v/m).toFixed(1)}%"></div></div><small>${escapeHtml(r.nota)}${i>0?` · ${rxN(r.v/m*100,1)}% ${rxT('ofApplied')}`:''}</small></div>`).join('')}</div>`;
  const resumo=x=>`<ul class="rx-list"><li><strong>${escapeHtml(x.periodo)}</strong><span>${rxT('period')}</span></li><li><strong>${x.cap.temas} · ${x.cap.turmas} · ${x.cap.horasTurma}h</strong><span>${rxT('themes')} · ${rxT('classes')} · ${rxN(x.cap.presencas)} ${rxT('attendance')}</span></li><li><strong>${x.men.ais} ${rxT('agents')} · ${rxN(x.men.registros)} ${rxT('records')}</strong><span>${x.men.startups} ${escapeHtml(x.entidade)} ${rxT('followed')} · ${escapeHtml(x.men.periodo)}</span></li><li><strong>${escapeHtml(x.pitch.nome)}: ${rxN(x.pitch.media,2)}</strong><span>${x.pitch.avaliados} ${rxT('evaluated')} · ${x.pitch.internos}+${x.pitch.externos} ${rxT('evaluators')} · ${escapeHtml(x.pitch.periodo)}</span></li></ul>`;
- return `${rxPairs(p.consolidados.map(([v,l])=>[escapeHtml(v),escapeHtml(l)]))}<div class="rx-grid">${rxCard(rxT('funnel'),funil,rxT('funnelSub'),true)}${rxCard(`${escapeHtml(EX.f1.nome)} · ${escapeHtml(EX.f1.titulo)}`,resumo(EX.f1))}${rxCard(`${escapeHtml(EX.f2.nome)} · ${escapeHtml(EX.f2.titulo)}`,resumo(EX.f2))}</div><p class="rx-note">${escapeHtml(p.nota)}</p>${rxSource(p.fonte,p.versao)}`;
+ return `${rxPairs(p.consolidados.map(([v,l])=>[escapeHtml(v),escapeHtml(l)]))}<h3 class="rx-section-title">Mapa territorial do Rio de Janeiro</h3><div id="rxTerritoryMap" class="rx-territory-map"><p>Preparando mapa...</p></div><div class="rx-grid">${rxCard(rxT('funnel'),funil,rxT('funnelSub'),true)}${rxCard(`${escapeHtml(EX.f1.nome)} · ${escapeHtml(EX.f1.titulo)}`,resumo(EX.f1))}${rxCard(`${escapeHtml(EX.f2.nome)} · ${escapeHtml(EX.f2.titulo)}`,resumo(EX.f2))}</div><p class="rx-note">${escapeHtml(p.nota)}</p>${rxSource(p.fonte,p.versao)}`;
 }
 function rxFase(k){
  const x=EX[k],isF2=k==='f2',P=EX.programa,tot=x.porPolo.reduce((a,b)=>a+b,0),ent=x.entidade;
@@ -153,6 +154,7 @@ function renderExecucao(){
  $$('#rxTabs [data-rx]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.rx===rxTab)));
  const note=rxT('labelsNote');
  view.innerHTML=(note&&note!=='labelsNote'?`<p class="rx-note">${note}</p>`:'')+(rxTab==='f1'||rxTab==='f2'?rxFase(rxTab):rxTab==='cmp'?rxComparativo():rxGeral());
+ if(rxTab==='geral'&&window.HUBRJTerritory)window.HUBRJTerritory.mount(projects);
 }
 async function loadExecucao(){
  const view=document.getElementById('rxView');if(!view)return;
