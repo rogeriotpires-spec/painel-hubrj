@@ -46,7 +46,7 @@ async function viewProject(id){const p=projects.find(x=>x.id===String(id));if(!p
  $('#modalContent').innerHTML=`<div class="modal-dossier">${tile(p,true).replace('class="project-tile dossier"','class="project-tile dossier enlarged"')}
  <p class="official-result">${p.officialResult?`<a href="${escapeHtml(p.officialResult.url)}#page=${p.officialResult.page}" target="_blank" rel="noopener">Selecionado para a Fase 3 · FAPERJ, 03/06/2026 · Página ${p.officialResult.page} ↗</a>`:'Resultado oficial ainda não conferido.'}</p>
  ${(()=>{const w=typeof HubrjOverrides!=='undefined'?HubrjOverrides.safeLink(p.website):'';return (w?`<p class="official-result"><a href="${escapeHtml(w)}" target="_blank" rel="noopener nofollow">Site do projeto ↗</a></p>`:'')+(p.updatedByApplicant?'<p class="official-result">Card atualizado pelo proponente na Área do proponente.</p>':'');})()}
- <details class="original-summary"><summary>Consultar resumo original enviado pelo proponente</summary><p>${p.fullSummary!=null?escapeHtml(p.fullSummary):'Resumo original indisponível no momento. Tente novamente.'}</p></details>
+
  <div class="modal-source">Fonte: HUBRJ25_ResumoProjeto_F02.xlsx · Fase 02 · Os campos são sínteses dos textos declarados, não atestados de realização. Dados pessoais e de contato não são exibidos.</div>
  <div class="sheet-footer"><button id="printProject">Salvar ficha em PDF</button><button id="closeProject">Fechar</button></div></div>`;
  $('#projectModal').showModal();$('#closeProject').onclick=()=>$('#projectModal').close();$('#printProject').onclick=()=>window.print();}
