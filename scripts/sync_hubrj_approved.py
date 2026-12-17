@@ -26,17 +26,23 @@ def plan_changes(local,remote,state):
  return updated,next_state,changed
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs):raise ValueError('Redirect refused for authenticated export')
+def fetch_export(service,key):
+ req=urllib.request.Request('https://hubrj-gestao-startups.rogeriotpires.chatgpt.site/api/sync',headers={'OAI-Sites-Authorization':'Bearer '+service,'Authorization':'Bearer '+key,'Accept':'application/json'})
+ try:
+  with urllib.request.build_opener(NoRedirect).open(req,timeout=60) as response:
+   raw=response.read(8_000_001)
+ except urllib.error.HTTPError as e:
+  body=e.read().decode(errors='replace')[:2000]
+  raise SystemExit(f'HTTP {e.code} {e.reason} ao chamar /api/sync\n{body}') from None
+ if len(raw)>8_000_000:raise ValueError('Export too large')
+ return json.loads(raw)
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--fixture');args=parser.parse_args()
  if args.fixture:remote=json.loads(Path(args.fixture).read_text())
  else:
   service=os.environ.get('HUBRJ_SITE_SERVICE_TOKEN');key=os.environ.get('HUBRJ_SYNC_KEY')
   if not service or not key:raise ValueError('Configure HUBRJ_SITE_SERVICE_TOKEN and HUBRJ_SYNC_KEY in repository Actions secrets')
-  req=urllib.request.Request('https://hubrj-gestao-startups.rogeriotpires.chatgpt.site/api/sync',headers={'OAI-Sites-Authorization':'Bearer '+service,'Authorization':'Bearer '+key,'Accept':'application/json'})
-  with urllib.request.build_opener(NoRedirect).open(req,timeout=60) as response:
-   raw=response.read(8_000_001)
-  if len(raw)>8_000_000:raise ValueError('Export too large')
-  remote=json.loads(raw)
+  remote=fetch_export(service,key)
  path=ROOT/'portal/data/projects.json';state_path=ROOT/'portal/data/review-sync.json';local=json.loads(path.read_text());state=json.loads(state_path.read_text())
  updated,state,changed=plan_changes(local,remote,state)
  if not changed:print('No new approved revisions.');return
