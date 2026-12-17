@@ -38,7 +38,11 @@ def main():
  service=os.environ['HUBRJ_SITE_SERVICE_TOKEN'];key=os.environ['HUBRJ_SYNC_KEY']
  def get(path,limit):
   request=urllib.request.Request(ORIGIN+path,headers={'OAI-Sites-Authorization':'Bearer '+service,'Authorization':'Bearer '+key})
-  with urllib.request.build_opener(NoRedirect).open(request,timeout=60) as response:raw=response.read(limit+1)
+  try:
+   with urllib.request.build_opener(NoRedirect).open(request,timeout=60) as response:raw=response.read(limit+1)
+  except urllib.error.HTTPError as e:
+   body=e.read().decode(errors='replace')[:2000]
+   raise SystemExit(f'HTTP {e.code} {e.reason} ao chamar {path}\n{body}') from None
   if len(raw)>limit:raise ValueError('Response too large')
   return raw
  remote=json.loads(get('/api/image-sync',200000));state_path=ROOT/'portal/data/image-review-sync.json';state=json.loads(state_path.read_text())
