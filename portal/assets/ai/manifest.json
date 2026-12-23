@@ -1,7 +1,7 @@
 {
   "total_projects": 144,
-  "ai_image_count": 143,
-  "pending": 1,
+  "ai_image_count": 144,
+  "pending": 0,
   "images": [
     {
       "id": "319520",
@@ -567,6 +567,11 @@
       "id": "319929",
       "title": "Giro Sustentável - Rolamento Magnético",
       "file": "assets/ai/319929.webp"
+    },
+    {
+      "id": "319931",
+      "title": "Muitacomida.com",
+      "file": "assets/ai/319931.webp"
     },
     {
       "id": "319934",

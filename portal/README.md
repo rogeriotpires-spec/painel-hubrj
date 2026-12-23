@@ -3,7 +3,7 @@
 - Portal: https://rogeriotpires-spec.github.io/painel-hubrj/portal/
 - Vitrine: https://rogeriotpires-spec.github.io/painel-hubrj/portal/vitrine.html
 
-144 projetos, 143 imagens ilustrativas geradas por IA, 25 municípios e 33 áreas. Os protocolos foram conciliados com a lista oficial de selecionados para a Fase 3 publicada em 03/06/2026. Cada ficha ampliada contém o link para a página correspondente do PDF. Imagens são ilustrações, não fotografias dos produtos.
+144 projetos, 144 imagens ilustrativas geradas por IA, 25 municípios e 33 áreas. Os protocolos foram conciliados com a lista oficial de selecionados para a Fase 3 publicada em 03/06/2026. Cada ficha ampliada contém o link para a página correspondente do PDF. Imagens são ilustrações, não fotografias dos produtos.
 
 Os resumos e campos narrativos continuam sendo dados declarados na Fase 02, sujeitos à revisão editorial. A seleção oficial não comprova estágio de maturidade, vendas ou posição no ranking. Campos ausentes não foram inventados.
 
@@ -58,4 +58,4 @@ Os relatórios F01 v0.9 e F02 v0.6 são documentos de trabalho; sua divulgação
 
 
 ### Complemento de 23/12/2026
-Incluído Muitacomida.com (319931, Itaperuna), conforme complemento da FAPERJ de 28/08/2026. Área e setor são classificações temáticas provisórias, a validar com o proponente. Imagem provisória neutra; estágio, mercado e número de pesquisadores não informados. Os 143 resultados de junho e os indicadores históricos de execução foram preservados.
+Incluído Muitacomida.com (319931, Itaperuna), conforme complemento da FAPERJ de 28/08/2026. Área e setor são classificações temáticas provisórias, a validar com o proponente. Imagem ilustrativa gerada por IA; mercado descrito em termos de público-alvo, sem números ou alegações de tração. Estágio e número de pesquisadores não informados. Os 143 resultados de junho e os indicadores históricos de execução foram preservados.
