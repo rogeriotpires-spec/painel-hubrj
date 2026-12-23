@@ -6,7 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'portal/data'
 pfile=DATA/'projects.json'
 original=json.loads(pfile.read_text(encoding='utf8'))
-assert len(original)==143
+expected=json.loads((DATA/'official-results.json').read_text(encoding='utf8'))['official_count']
+assert len(original)==expected
 names={p['applicant'].strip() for p in original if p.get('applicant')}
 # Reprocess also when the canonical file is already sanitized; guard every derived artifact.
 # One reintroduced applicant name must be removed too, not only a full legacy dataset.
@@ -28,7 +29,7 @@ pat=re.compile(r'(<script[^>]*id="encoded-data"[^>]*>)(.*?)(</script>)',re.S)
 m=pat.search(html)
 assert m, 'Embedded showcase not found'
 embedded=json.loads(gzip.decompress(base64.b64decode(m.group(2).strip())))
-assert len(embedded)==143
+assert len(embedded)==expected
 encoded=base64.b64encode(gzip.compress(json.dumps(clean(embedded),ensure_ascii=False,separators=(',',':')).encode('utf8'),mtime=0)).decode('ascii')
 hfile.write_text(html[:m.start(2)]+encoded+html[m.end(2):],encoding='utf8')
 # Review artifacts should not publish original participant narratives.

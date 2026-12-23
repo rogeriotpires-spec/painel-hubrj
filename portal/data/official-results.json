@@ -1,10 +1,10 @@
 {
   "source": "https://www.faperj.br/rp/downloads/Selecionados_3%C2%AA_Fase_do_Edital_FAPERJ_N%C2%BA_04_2025_%E2%80%93_Programa_HUB_RJ_STARTUP_-_Apoio_%C3%A0_Difus%C3%A3o_de_Ambiente_de_Inova%C3%A7%C3%A3o_em_Tecnologia_Digital_no_RJ.pdf",
   "publication_date": "2026-06-03",
-  "checked_at": "2026-11-14",
+  "checked_at": "2026-12-23",
   "sha256": "67db5cecda0fd896ee62313bc74ae93c923cd335914f811dbbb98f0fa5e2fbab",
-  "official_count": 143,
-  "matched_count": 143,
+  "official_count": 144,
+  "matched_count": 144,
   "unmatched_portal": [],
   "unmatched_official": [],
   "protocols": [
@@ -461,6 +461,12 @@
       "page": 9
     },
     {
+      "id": "319931",
+      "page": 1,
+      "source": "https://www.faperj.br/rp/downloads/Resultado_Final_%E2%80%93_Complemento_Edital_FAPERJ_N%C2%BA_04_2025_%E2%80%93_Programa_HUB_RJ_STARTUP.pdf",
+      "publication_date": "2026-08-28"
+    },
+    {
       "id": "319934",
       "page": 9
     },
@@ -579,6 +585,14 @@
     {
       "id": "320172",
       "page": 11
+    }
+  ],
+  "original_count": 143,
+  "supplementary_sources": [
+    {
+      "source": "https://www.faperj.br/rp/downloads/Resultado_Final_%E2%80%93_Complemento_Edital_FAPERJ_N%C2%BA_04_2025_%E2%80%93_Programa_HUB_RJ_STARTUP.pdf",
+      "publication_date": "2026-08-28",
+      "official_count": 1
     }
   ]
 }

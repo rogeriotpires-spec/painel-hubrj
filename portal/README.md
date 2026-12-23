@@ -3,7 +3,7 @@
 - Portal: https://rogeriotpires-spec.github.io/painel-hubrj/portal/
 - Vitrine: https://rogeriotpires-spec.github.io/painel-hubrj/portal/vitrine.html
 
-143 projetos, 143 imagens ilustrativas geradas por IA, 25 municípios e 33 áreas. Os protocolos foram conciliados com a lista oficial de selecionados para a Fase 3 publicada em 03/06/2026. Cada ficha ampliada contém o link para a página correspondente do PDF. Imagens são ilustrações, não fotografias dos produtos.
+144 projetos, 143 imagens ilustrativas geradas por IA, 25 municípios e 33 áreas. Os protocolos foram conciliados com a lista oficial de selecionados para a Fase 3 publicada em 03/06/2026. Cada ficha ampliada contém o link para a página correspondente do PDF. Imagens são ilustrações, não fotografias dos produtos.
 
 Os resumos e campos narrativos continuam sendo dados declarados na Fase 02, sujeitos à revisão editorial. A seleção oficial não comprova estágio de maturidade, vendas ou posição no ranking. Campos ausentes não foram inventados.
 
@@ -50,9 +50,12 @@ A seção mantém **somente as quatro abas originais**: Visão geral, Fase 01, F
 - **Mapa interativo na Visão geral**: malha vetorial dos 92 municípios fluminenses (`portal/data/rj-municipios.geojson`), oriunda de compilações de dados geográficos do IBGE sob CC0, com filtros por fase, região, polo, município e área (área disponível apenas na Vitrine).
 - **Fase 01**: 246 projetos em 31 municípios; dados históricos municipais do relatório de execução F01 v0.9, sem dados individuais.
 - **Fase 02**: 150 startups em 26 municípios; dados históricos municipais do relatório de execução F02 v0.6, sem dados individuais.
-- **Vitrine atual**: 143 projetos em 25 municípios; extraída de `data/projects-index.json`, permite filtrar por área de conhecimento. Município e área são sincronizados com os filtros da Vitrine e do Observatório.
+- **Vitrine atual**: 144 projetos em 25 municípios; extraída de `data/projects-index.json`, permite filtrar por área de conhecimento. Município e área são sincronizados com os filtros da Vitrine e do Observatório.
 - **Fonte cartográfica**: https://github.com/henriquemalvar/br-geojson (malha baseada no IBGE, dados CC0). A malha serve de referência geográfica; as quantidades derivam dos relatórios e do catálogo do programa.
 - **Conteúdo adicional**: marcos operacionais das Fases 01 e 02, presenças individuais por tema, síntese comparativa e cautelas metodológicas, sem alterar o painel restrito ou a base original das startups.
 
 Os relatórios F01 v0.9 e F02 v0.6 são documentos de trabalho; sua divulgação integral depende de revisão e autorização. Presenças de capacitação não representam pessoas únicas. Os 1.183 registros da Fase 02 incluem 902 formulários padrão e 281 registros vinculados às avaliações S14/S17. As médias do Pitch_01 e Pitch_02 não são uma série individual comparável sem ajustes metodológicos.
 
+
+### Complemento de 23/12/2026
+Incluído Muitacomida.com (319931, Itaperuna), conforme complemento da FAPERJ de 28/08/2026. Área e setor são classificações temáticas provisórias, a validar com o proponente. Imagem provisória neutra; estágio, mercado e número de pesquisadores não informados. Os 143 resultados de junho e os indicadores históricos de execução foram preservados.

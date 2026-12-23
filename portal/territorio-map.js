@@ -18,7 +18,7 @@ const poles={
  "Cabo Frio":["Araruama","Armação dos Búzios","Arraial do Cabo","Cabo Frio"]
 };
 const regions={"Rio de Janeiro":"Metropolitana","Niterói":"Metropolitana","Petrópolis":"Serrana","Campos dos Goytacazes":"Norte Fluminense","Itaperuna":"Noroeste Fluminense","Angra dos Reis":"Costa Verde","Vassouras":"Centro-Sul Fluminense","Volta Redonda":"Médio Paraíba","Cabo Frio":"Baixadas Litorâneas"};
-const totals={f1:246,f2:150,vitrine:143};
+const totals={f1:246,f2:150,vitrine:144};
 const normal=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").toLowerCase().trim();
 const escape=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const cityPole={};Object.entries(poles).forEach(([p,cities])=>cities.forEach(city=>cityPole[normal(city)]=p));
@@ -78,7 +78,7 @@ function render(){
  svg+='</svg>';
  const table=state.mode==="polo"?poleRows:rows;
  root.innerHTML='<div class="rx-map-toolbar">'+
- '<label>Base<select id="rxMapPhase"><option value="f1"'+(state.phase==="f1"?' selected':'')+'>Fase 01 · 246 projetos</option><option value="f2"'+(state.phase==="f2"?' selected':'')+'>Fase 02 · 150 startups</option><option value="vitrine"'+(state.phase==="vitrine"?' selected':'')+'>Vitrine · 143 projetos</option></select></label>'+
+ '<label>Base<select id="rxMapPhase"><option value="f1"'+(state.phase==="f1"?' selected':'')+'>Fase 01 · 246 projetos</option><option value="f2"'+(state.phase==="f2"?' selected':'')+'>Fase 02 · 150 startups</option><option value="vitrine"'+(state.phase==="vitrine"?' selected':'')+'>Vitrine · 144 projetos</option></select></label>'+
  '<label>Visualização<select id="rxMapMode"><option value="municipio">Por município</option><option value="polo"'+(state.mode==="polo"?' selected':'')+'>Por polo de referência</option></select></label>'+
  '<label>Região<select id="rxMapRegion"><option value="">Todas as regiões</option>'+regionOptions+'</select></label>'+
  '<label>Polo<select id="rxMapPole"><option value="">Todos os polos</option>'+poleOptions+'</select></label>'+
@@ -86,7 +86,7 @@ function render(){
  '<label class="'+(state.phase==="vitrine"?'':'rx-map-hidden')+'">Área de conhecimento<select id="rxMapArea" '+(state.phase==="vitrine"?'':'disabled')+'><option value="">Todas as áreas</option>'+areaOptions+'</select></label>'+
  '<button type="button" id="rxMapReset" class="rx-map-reset">Limpar filtros</button></div>'+
  '<div class="rx-map-summary" aria-live="polite"><strong>'+sum.toLocaleString('pt-BR')+'</strong> projetos no recorte · <strong>'+unique+'</strong> municípios · <span>Base completa: '+absBase+'</span></div>'+
- '<div class="rx-map-layout"><div class="rx-map-graphic">'+svg+'<p class="rx-map-note">Fonte cartográfica: malha municipal IBGE. Círculos proporcionais à quantidade de projetos. Clique em um município para filtrar.</p></div><div class="rx-map-side"><h4>'+(state.mode==="polo"?'Polos de referência':'Municípios')+'</h4><div class="rx-map-list">'+table.map(([name,n])=>'<button type="button" data-map-name="'+escape(name)+'"><span>'+escape(name)+'</span><strong>'+n+'</strong></button>').join('')+(table.length?'':'<p>Nenhum projeto neste recorte.</p>')+'</div><p class="rx-map-note">'+(state.phase==="vitrine"?'Recorte atualizado a partir das 143 fichas públicas; área e município sincronizados com o Observatório.':'Contagens históricas do relatório de execução, independentes da vitrine atual.')+'</p></div></div>';
+ '<div class="rx-map-layout"><div class="rx-map-graphic">'+svg+'<p class="rx-map-note">Fonte cartográfica: malha municipal IBGE. Círculos proporcionais à quantidade de projetos. Clique em um município para filtrar.</p></div><div class="rx-map-side"><h4>'+(state.mode==="polo"?'Polos de referência':'Municípios')+'</h4><div class="rx-map-list">'+table.map(([name,n])=>'<button type="button" data-map-name="'+escape(name)+'"><span>'+escape(name)+'</span><strong>'+n+'</strong></button>').join('')+(table.length?'':'<p>Nenhum projeto neste recorte.</p>')+'</div><p class="rx-map-note">'+(state.phase==="vitrine"?'Recorte atualizado a partir das 144 fichas públicas; área e município sincronizados com o Observatório.':'Contagens históricas do relatório de execução, independentes da vitrine atual.')+'</p></div></div>';
  const onchange=e=>{
    const id=e.target.id, val=e.target.value;
    if(id==="rxMapPhase"){state.phase=val;state.region="";state.pole="";state.city="";state.area="";}
